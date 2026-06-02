@@ -22,10 +22,21 @@ We want to store game results in a database.
 - Display simple stats back to the user including number of win and losses for each player
 
 ## Quickstart
-- Make sure you have **node** installed
-- `cd client`
-- `npm i`
-- `npm start`
+Make sure you have **node** installed, then run the server and client in separate terminals.
+
+**Server** (port 3001)
+```bash
+cd server
+npm i
+npm run dev
+```
+
+**Client** (port 8080)
+```bash
+cd client
+npm i
+npm start
+```
 
 ## Submission
 Once you are done please submit the public repo to your recruiter or invite nick@spruce.eco to your private repo and let your recruiter know. 
