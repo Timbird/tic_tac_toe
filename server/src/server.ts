@@ -6,7 +6,7 @@ import statsRouter from './routes/stats'
 const app = express()
 const PORT = 3001
 
-app.use(cors())
+app.use(cors()) // Allow CORS for all origins for demo
 app.use(express.json())
 
 app.use('/api/games', gamesRouter)

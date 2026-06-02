@@ -38,5 +38,34 @@ npm i
 npm start
 ```
 
-## Submission
-Once you are done please submit the public repo to your recruiter or invite nick@spruce.eco to your private repo and let your recruiter know. 
+---
+
+## Solution
+
+### Design
+
+**Client** (`client/src/`)
+- `main.tsx` — top-level component managing all game state and orchestrating the UI
+- `Board.tsx` — renders the grid; scales cell size dynamically between 3×3 and 15×15
+- `StatsTable.tsx` — displays win/draw counts with board sizes as columns and a totals column
+- `gameLogic.ts` — pure `checkWinner` function covering rows, columns, both diagonals, and draws
+- `types.ts` — shared types (`XorO`, `Winner`, `SizeStats`)
+
+**Server** (`server/src/`)
+- Express on port 3001 with two routes: `POST /api/games` and `GET /api/stats`
+- sql.js (SQLite) with two tables: `games` (board_size, winner) and `moves` (game_id, symbol, row, col, move_number), structured relationally for future expansion
+- Input validation on POST — winner, board size, and moves are checked before touching the database
+
+### Running the tests
+
+**Client** (game logic unit tests)
+```bash
+cd client
+npm test
+```
+
+**Server** (route validation unit tests)
+```bash
+cd server
+npm test
+```
